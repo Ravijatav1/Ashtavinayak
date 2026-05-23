@@ -1,0 +1,80 @@
+@import url('https://fonts.googleapis.com/css2?family=Cormorant+Garamond:ital,wght@0,300;0,400;0,500;0,600;0,700;1,300;1,400;1,500&family=Montserrat:wght@300;400;500;600&display=swap');
+@import "tailwindcss";
+
+@theme {
+  --font-serif: "Cormorant Garamond", serif;
+  --font-sans: "Montserrat", sans-serif;
+  
+  --color-brand-brown: var(--brand-brown, #6b5b4e);
+  --color-brand-cream: var(--brand-cream, #fdfcfb);
+  --color-brand-accent: var(--brand-accent, #a68e7a);
+  
+  --admin-bg: var(--bg-color, #fdfcfb);
+  --admin-card: var(--card-color, #ffffff);
+  --admin-text: var(--text-color, #1a1a1a);
+  --admin-border: var(--border-color, #f3f4f6);
+}
+
+:root {
+  --brand-brown: #6b5b4e;
+  --brand-cream: #fdfcfb;
+  --brand-accent: #a68e7a;
+  
+  --bg-color: #fdfcfb;
+  --card-color: #ffffff;
+  --text-color: #1a1a1a;
+  --border-color: #f3f4f6;
+  --sidebar-color: #ffffff;
+}
+
+[data-theme='dark'] {
+  --bg-color: #0f172a;
+  --card-color: #1e293b;
+  --text-color: #f8fafc;
+  --border-color: #1e293b;
+  --brand-cream: #0f172a;
+  --sidebar-color: #0f172a;
+}
+
+/* Base theme variable aliases */
+@theme {
+  --color-brand-brown: var(--brand-brown);
+  --color-brand-cream: var(--brand-cream);
+  --color-brand-accent: var(--brand-accent);
+  --color-brand-text: var(--text-color);
+  
+  --color-admin-bg: var(--bg-color);
+  --color-admin-card: var(--card-color);
+  --color-admin-text: var(--text-color);
+  --color-admin-border: var(--border-color);
+  --color-admin-sidebar: var(--sidebar-color);
+}
+
+@layer base {
+  body {
+    @apply font-sans bg-brand-cream text-brand-text antialiased transition-colors duration-500;
+  }
+  
+  h1, h2, h3, h4, h5, h6 {
+    @apply font-serif text-brand-text;
+  }
+}
+
+.arch-mask {
+  clip-path: ellipse(50% 100% at 50% 100%);
+}
+
+.arch-top {
+  border-radius: 999px 999px 0 0;
+}
+
+/* Premium hidden scrollbar utility to allow drag/swipe but hide visual clutter */
+.scrollbar-none::-webkit-scrollbar {
+  display: none !important;
+}
+
+.scrollbar-none {
+  -ms-overflow-style: none !important;  /* IE and Edge */
+  scrollbar-width: none !important;  /* Firefox */
+}
+
